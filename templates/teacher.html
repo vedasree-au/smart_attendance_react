@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher</title>
+</head>
+
+<body style="text-align:center; font-family:Arial">
+
+<h2>Start Session</h2>
+
+<button onclick="start()">Start</button>
+
+<h3 id="output"></h3>
+
+<script>
+
+let timer;
+
+function start(){
+
+fetch("/start-session",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({faculty_id:1,section_id:1,classroom_id:1})
+})
+
+.then(res=>res.json())
+.then(data=>{
+
+let id = data.session_id;
+let t = 300;
+
+clearInterval(timer);
+
+timer = setInterval(()=>{
+
+let m = Math.floor(t/60);
+let s = t%60;
+
+if(s<10) s="0"+s;
+
+document.getElementById("output").innerHTML =
+"Session: "+id+"<br>Time: "+m+":"+s;
+
+t--;
+
+if(t<0){
+clearInterval(timer);
+document.getElementById("output").innerHTML="Expired";
+}
+
+},1000);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
